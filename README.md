@@ -1,0 +1,1 @@
+# Perancangan-dan-Implementasi-Hardware-ECC-Memory-Controller-Berbasis-Hamming-SECDED-39-32-
