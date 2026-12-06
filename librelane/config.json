@@ -1,0 +1,9 @@
+{
+  "DESIGN_NAME": "ecc_mem",
+  "VERILOG_FILES": "dir::../rtl/ecc_mem.v",
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 20,
+  "FP_SIZING": "relative",
+  "FP_CORE_UTIL": 40,
+  "PL_TARGET_DENSITY_PCT": 50
+}
