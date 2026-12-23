@@ -1,0 +1,19 @@
+{
+  "DESIGN_NAME": "ecc_top",
+  "VERILOG_FILES": [
+    "dir::../rtl/ecc_encoder.v",
+    "dir::../rtl/ecc_syndrome.v",
+    "dir::../rtl/ecc_corrector.v",
+    "dir::../rtl/ecc_decoder.v",
+    "dir::../rtl/ecc_codec.v",
+    "dir::../rtl/ecc_mem.v",
+    "dir::../rtl/ecc_error_injector.v",
+    "dir::../rtl/ecc_ctrl.v",
+    "dir::../rtl/ecc_top.v"
+  ],
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 25,
+  "FP_SIZING": "relative",
+  "FP_CORE_UTIL": 40,
+  "PL_TARGET_DENSITY_PCT": 50
+}
