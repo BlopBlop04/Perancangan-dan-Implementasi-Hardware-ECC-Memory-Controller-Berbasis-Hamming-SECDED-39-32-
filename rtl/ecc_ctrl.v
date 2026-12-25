@@ -1,6 +1,6 @@
-// ecc_ctrl.v - VERSI HEMAT AREA (usulan, perlu persetujuan Bhaskara)
+// ecc_ctrl.v - VERSI HEMAT AREA + rdata terdaftar (usulan, perlu persetujuan Bhaskara)
 // Perubahan dari versi main: (1) counter SEC/DED 16->8 bit, (2) tanpa register penyimpan addr/wdata/we,
-// (3) rdata kombinasional. Syarat bus: master menahan valid/we/addr/wdata sampai ready=1.
+// (3) rdata terdaftar (register). Syarat bus: master menahan valid/we/addr/wdata sampai ready=1.
 // ecc_ctrl.v
 // Bagian Bhaskara: bus slave, register file, FSM, error counter, kontrol error injector.
 // Codec (Raden) dan memori (Tama) kombinasional / baca asinkron.
@@ -15,7 +15,7 @@ module ecc_ctrl (
     input  wire        we,
     input  wire [7:0]  addr,
     input  wire [31:0] wdata,
-    output wire [31:0] rdata,
+    output reg  [31:0] rdata,
     output wire        ready,
     output reg         err,
     output wire        busy,
@@ -100,13 +100,13 @@ module ecc_ctrl (
         endcase
     end
 
-    // rdata kombinasional, valid saat ready (S_RESP)
-    assign rdata = (state == S_RESP && !we) ? (addr[7] ? reg_rdata : rd_data) : 32'd0;
+    // rdata terdaftar (register): memutus jalur kombinasional addr -> rdata, valid saat ready
 
     // ---------------- FSM + register ----------------
     always @(posedge clk) begin
         if (!rst_n) begin
             state      <= S_INIT;
+            rdata      <= 32'd0;
             init_cnt   <= 4'd0;
             err        <= 1'b0;
             ecc_en     <= 1'b1;
@@ -154,6 +154,7 @@ module ecc_ctrl (
                             default: ;
                         endcase
                     end else begin
+                        rdata <= reg_rdata;
                     end
                     state <= S_RESP;
                 end
@@ -164,6 +165,7 @@ module ecc_ctrl (
                 end
 
                 S_RD: begin
+                    rdata <= rd_data;
                     if (ecc_en) begin
                         if (err_double) begin
                             err      <= 1'b1;
