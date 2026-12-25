@@ -12,7 +12,7 @@
     "dir::../rtl/ecc_top.v"
   ],
   "CLOCK_PORT": "clk",
-  "CLOCK_PERIOD": 25,
+  "CLOCK_PERIOD": 40,
   "FP_SIZING": "relative",
   "FP_CORE_UTIL": 40,
   "PL_TARGET_DENSITY_PCT": 50
