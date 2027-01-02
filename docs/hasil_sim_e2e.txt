@@ -1,0 +1,48 @@
+--- E1  Reset dan INIT
+    transaksi pertama setelah reset tertahan 17 siklus (INIT 16 siklus + proses)
+[INFO] STATUS.BUSY selalu terbaca 1 (pembacaan STATUS sendiri sedang berjalan)
+    PASS  (42 cek)
+--- E2  Peta alamat memori
+    PASS  (332 cek)
+--- E3  Sapu error 1-bit: 39 posisi x 16 alamat
+    PASS  (1408 cek)
+--- E4  Sapu error 2-bit: 741 pasangan
+[INFO] err tetap 1 setelah ready sampai transaksi berikutnya (bukan pulsa)
+    741 pasangan + 16 alamat diuji; pasangan terakhir DED_CNT/ERR_ADDR cocok model
+    PASS  (837 cek)
+--- E6  Register: RW, RO, W1C, sticky, tak terdefinisi
+    PASS  (108 cek)
+--- E7  ECC_EN = 0
+[INFO] ECC_EN=0, error 1-bit: data tetap terkoreksi (hanya flag/counter yang mati)
+    PASS  (19 cek)
+--- E8  Counter saturating (deteksi lebar)
+[DEVIASI] SEC_CNT jenuh di 255 (8 bit). Spesifikasi: 16 bit, jenuh di 65535
+    PASS  (1 cek)
+--- E9  Lokasi injector (spesifikasi 5.3 butir 2)
+[DEVIASI] Injector ada di jalur BACA (RTL). Spesifikasi 5.3 butir 2: jalur TULIS, error tersimpan di memori
+    PASS  (2 cek)
+--- E10 Penahanan sinyal bus setelah transaksi diterima
+[DEVIASI] Master WAJIB menahan addr/wdata sampai ready (RTL hemat area). Spesifikasi 2.1: boleh diubah setelah diterima
+    PASS  (2 cek)
+--- E11 Latensi transaksi
+    latensi (valid -> ready): tulis memori   = 2 siklus
+    latensi baca memori      = 2 siklus
+    latensi tulis register   = 2 siklus
+    latensi baca register    = 2 siklus
+    PASS  (0 cek)
+--- E12 Regresi acak 6000 transaksi + scoreboard
+    PASS  (8125 cek)
+--- E13 Reset di tengah kerja
+    PASS  (45 cek)
+--- E5  Error 3-bit (karakterisasi, INFO)
+    400 kasus 3-bit: terdeteksi (err=1) = 116, data benar = 0, SALAH KOREKSI SENYAP = 284
+[INFO] SECDED hanya menjamin koreksi 1-bit dan deteksi 2-bit; 3-bit bisa lolos tanpa err (batas teori, bukan bug)
+    PASS  (400 cek)
+=======================================================
+ Total pengecekan       : 11321
+ FAIL                   : 0
+ DEVIASI vs spesifikasi : 3
+ INFO                   : 4
+ HASIL: *** VERIFIKASI END-TO-END LULUS (0 FAIL) ***
+=======================================================
+tb/tb_ecc_top_e2e.v:566: $finish called at 447020000 (1ps)
